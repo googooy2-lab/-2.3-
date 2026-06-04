@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACD Dashboard - ศูนย์ควบคุมโรคติดต่อนำโดยแมลงที่ 2.3</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --navy: #1a3a5c; --bg: #f0f4f8; --card: #ffffff; }
+        body { font-family: 'Sarabun', sans-serif; background: var(--bg); margin: 0; padding: 20px; }
+        .dashboard-container { max-width: 1200px; margin: auto; }
+        .header { background: var(--navy); color: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px; }
+        .card { background: var(--card); padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .chart-container { height: 300px; }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-container">
+    <header class="header">
+        <h1>ผลการดำเนินงาน Active Case Detection (ACD)</h1>
+        <p>ศูนย์ควบคุมโรคติดต่อนำโดยแมลงที่ 2.3 จังหวัดตาก</p>
+    </header>
+
+    <div class="kpi-grid">
+        <div class="card"><h3>การดำเนินการ</h3><p id="total-ops">0 ครั้ง</p></div>
+        <div class="card"><h3>ตรวจจริง</h3><p id="total-tested">0 ราย</p></div>
+        <div class="card"><h3>พบเชื้อ</h3><p id="total-pos">0 ราย</p></div>
+    </div>
+
+    <div class="card">
+        <div class="chart-container">
+            <canvas id="mainChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<script>
+    // เริ่มต้นใช้งาน Dashboard
+    console.log("Dashboard Initialized for ACD 2.3 Tak");
+    
+    // ตั้งค่ากราฟเบื้องต้น
+    const ctx = document.getElementById('mainChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.'],
+            datasets: [{
+                label: 'จำนวนผู้ได้รับการตรวจ',
+                data: [120, 190, 300, 250],
+                backgroundColor: '#1a3a5c'
+            }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+    });
+</script>
+
+</body>
+</html>
